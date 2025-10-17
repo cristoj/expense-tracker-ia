@@ -1,4 +1,5 @@
 import { FC, useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ExpenseList } from '../components/features/ExpenseList';
 import { Modal } from '../components/ui/Modal';
 import { Input } from '../components/ui/Input';
@@ -7,8 +8,10 @@ import { Button } from '../components/ui/Button';
 import { useExpenses } from '../../application/hooks/useExpenses';
 import { Expense } from '../../domain/entities/Expense';
 import { ExpenseCategory, ExpenseFilters } from '../../domain/types/Expense.types';
+import { getCategoryTranslationKey } from '../../utils/categoryTranslation';
 
 export const ExpensesPage: FC = () => {
+  const { t } = useTranslation();
   const { expenses, loading, updateExpense, deleteExpense, filterExpenses, loadExpenses } = useExpenses();
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -104,7 +107,7 @@ export const ExpensesPage: FC = () => {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-          <p className="mt-4 text-gray-600 dark:text-gray-400">Loading expenses...</p>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -113,9 +116,9 @@ export const ExpensesPage: FC = () => {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">All Expenses</h2>
+        <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{t('expenses.title')}</h2>
         <p className="text-gray-600 dark:text-gray-400 mt-1">
-          View and manage all your expenses
+          {t('expenses.subtitle')}
         </p>
       </div>
 
@@ -131,12 +134,12 @@ export const ExpensesPage: FC = () => {
       <Modal
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
-        title="Edit Expense"
+        title={t('editExpense.title')}
       >
         <form onSubmit={handleUpdateSubmit} className="space-y-4">
           <Input
             type="date"
-            label="Date"
+            label={t('addExpense.date')}
             value={editForm.date}
             onChange={(e) => setEditForm({ ...editForm, date: e.target.value })}
             max={new Date().toISOString().split('T')[0]}
@@ -144,7 +147,7 @@ export const ExpensesPage: FC = () => {
 
           <Input
             type="number"
-            label="Amount"
+            label={t('addExpense.amount')}
             value={editForm.amount}
             onChange={(e) => setEditForm({ ...editForm, amount: parseFloat(e.target.value) || 0 })}
             min="0"
@@ -152,21 +155,21 @@ export const ExpensesPage: FC = () => {
           />
 
           <Select
-            label="Category"
+            label={t('addExpense.category')}
             value={editForm.category}
             onChange={(e) => setEditForm({ ...editForm, category: e.target.value as ExpenseCategory })}
           >
-            <option value="Food">Food</option>
-            <option value="Transportation">Transportation</option>
-            <option value="Entertainment">Entertainment</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Bills">Bills</option>
-            <option value="Other">Other</option>
+            <option value="Food">{t(getCategoryTranslationKey('Food'))}</option>
+            <option value="Transportation">{t(getCategoryTranslationKey('Transportation'))}</option>
+            <option value="Entertainment">{t(getCategoryTranslationKey('Entertainment'))}</option>
+            <option value="Shopping">{t(getCategoryTranslationKey('Shopping'))}</option>
+            <option value="Bills">{t(getCategoryTranslationKey('Bills'))}</option>
+            <option value="Other">{t(getCategoryTranslationKey('Other'))}</option>
           </Select>
 
           <div className="flex flex-col gap-1">
             <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              Description
+              {t('addExpense.description')}
             </label>
             <textarea
               value={editForm.description}
@@ -177,14 +180,14 @@ export const ExpensesPage: FC = () => {
 
           <div className="flex gap-3 pt-4">
             <Button type="submit" className="flex-1">
-              Update Expense
+              {t('editExpense.updateButton')}
             </Button>
             <Button
               type="button"
               variant="secondary"
               onClick={() => setIsEditModalOpen(false)}
             >
-              Cancel
+              {t('common.cancel')}
             </Button>
           </div>
         </form>
