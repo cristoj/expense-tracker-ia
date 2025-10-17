@@ -174,7 +174,7 @@ export const Dashboard: FC<DashboardProps> = ({ summary }) => {
                     <div
                       className="h-2 rounded-full"
                       style={{
-                        width: `${(amount / summary.total) * 100}%`,
+                        width: `${summary.total > 0 ? (amount / summary.total) * 100 : 0}%`,
                         backgroundColor: COLORS[category as keyof typeof COLORS],
                       }}
                     />
@@ -186,7 +186,7 @@ export const Dashboard: FC<DashboardProps> = ({ summary }) => {
                   ${amount.toFixed(2)}
                 </p>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  {((amount / summary.total) * 100).toFixed(1)}%
+                  {summary.total > 0 ? ((amount / summary.total) * 100).toFixed(1) : '0.0'}%
                 </p>
               </div>
             </div>

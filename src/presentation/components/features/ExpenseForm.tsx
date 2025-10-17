@@ -1,8 +1,10 @@
 import { FC, FormEvent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CreateExpenseDTO, ExpenseCategory } from '../../../domain/types/Expense.types';
 import { Input } from '../ui/Input';
 import { Select } from '../ui/Select';
 import { Button } from '../ui/Button';
+import { getCategoryTranslationKey } from '../../../utils/categoryTranslation';
 
 interface ExpenseFormProps {
   onSubmit: (expense: CreateExpenseDTO) => Promise<void>;
@@ -19,6 +21,7 @@ const categories: ExpenseCategory[] = [
 ];
 
 export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState<CreateExpenseDTO>({
     date: new Date().toISOString().split('T')[0],
     amount: 0,
@@ -33,15 +36,15 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
     const newErrors: Partial<Record<keyof CreateExpenseDTO, string>> = {};
 
     if (!formData.date) {
-      newErrors.date = 'Date is required';
+      newErrors.date = t('validation.dateRequired');
     }
 
     if (!formData.amount || formData.amount <= 0) {
-      newErrors.amount = 'Amount must be greater than 0';
+      newErrors.amount = t('validation.amountGreaterThanZero');
     }
 
     if (!formData.description.trim()) {
-      newErrors.description = 'Description is required';
+      newErrors.description = t('validation.descriptionRequired');
     }
 
     setErrors(newErrors);
@@ -75,7 +78,7 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
     <form onSubmit={handleSubmit} className="space-y-4">
       <Input
         type="date"
-        label="Date"
+        label={t('addExpense.date')}
         value={formData.date}
         onChange={(e) => setFormData({ ...formData, date: e.target.value })}
         error={errors.date}
@@ -84,7 +87,7 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
 
       <Input
         type="number"
-        label="Amount"
+        label={t('addExpense.amount')}
         value={formData.amount || ''}
         onChange={(e) => setFormData({ ...formData, amount: parseFloat(e.target.value) || 0 })}
         error={errors.amount}
@@ -94,20 +97,20 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
       />
 
       <Select
-        label="Category"
+        label={t('addExpense.category')}
         value={formData.category}
         onChange={(e) => setFormData({ ...formData, category: e.target.value as ExpenseCategory })}
       >
         {categories.map((category) => (
           <option key={category} value={category}>
-            {category}
+            {t(getCategoryTranslationKey(category))}
           </option>
         ))}
       </Select>
 
       <div className="flex flex-col gap-1">
         <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Description
+          {t('addExpense.description')}
         </label>
         <textarea
           value={formData.description}
@@ -122,7 +125,7 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
             transition-colors
             ${errors.description ? 'border-red-500 focus:ring-red-500' : ''}
           `}
-          placeholder="Enter expense description..."
+          placeholder={t('addExpense.descriptionPlaceholder')}
         />
         {errors.description && (
           <span className="text-sm text-red-600 dark:text-red-400">{errors.description}</span>
@@ -131,11 +134,11 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
 
       <div className="flex gap-3 pt-4">
         <Button type="submit" isLoading={isSubmitting} className="flex-1">
-          Add Expense
+          {t('addExpense.submitButton')}
         </Button>
         {onCancel && (
           <Button type="button" variant="secondary" onClick={onCancel}>
-            Cancel
+            {t('common.cancel')}
           </Button>
         )}
       </div>

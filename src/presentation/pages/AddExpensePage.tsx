@@ -1,11 +1,13 @@
 import { FC, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ExpenseForm } from '../components/features/ExpenseForm';
 import { Card } from '../components/ui/Card';
 import { useExpenses } from '../../application/hooks/useExpenses';
 import { CreateExpenseDTO } from '../../domain/types/Expense.types';
 
 export const AddExpensePage: FC = () => {
+  const { t } = useTranslation();
   const { addExpense } = useExpenses();
   const navigate = useNavigate();
   const [showSuccess, setShowSuccess] = useState(false);
@@ -29,9 +31,9 @@ export const AddExpensePage: FC = () => {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Add New Expense</h2>
+        <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{t('addExpense.title')}</h2>
         <p className="text-gray-600 dark:text-gray-400 mt-1">
-          Record a new expense in your tracker
+          {t('addExpense.subtitle')}
         </p>
       </div>
 
@@ -50,7 +52,7 @@ export const AddExpensePage: FC = () => {
               d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
-          <span>Expense added successfully!</span>
+          <span>{t('addExpense.successMessage')}</span>
         </div>
       )}
 

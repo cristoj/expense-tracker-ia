@@ -1,10 +1,12 @@
 import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Expense } from '../../../domain/entities/Expense';
 import { ExpenseCategory } from '../../../domain/types/Expense.types';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 import { Select } from '../ui/Select';
 import { format } from 'date-fns';
+import { getCategoryTranslationKey } from '../../../utils/categoryTranslation';
 
 interface ExpenseListProps {
   expenses: Expense[];
@@ -47,6 +49,7 @@ export const ExpenseList: FC<ExpenseListProps> = ({
   onFilterCategory,
   onFilterDateRange,
 }) => {
+  const { t } = useTranslation();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<ExpenseCategory | ''>('');
   const [startDate, setStartDate] = useState('');
@@ -93,7 +96,7 @@ export const ExpenseList: FC<ExpenseListProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Input
           type="text"
-          placeholder="Search description..."
+          placeholder={t('expenses.searchPlaceholder')}
           value={searchTerm}
           onChange={(e) => handleSearch(e.target.value)}
         />
@@ -102,25 +105,25 @@ export const ExpenseList: FC<ExpenseListProps> = ({
           value={selectedCategory}
           onChange={(e) => handleCategoryFilter(e.target.value as ExpenseCategory | '')}
         >
-          <option value="">All Categories</option>
-          <option value="Food">Food</option>
-          <option value="Transportation">Transportation</option>
-          <option value="Entertainment">Entertainment</option>
-          <option value="Shopping">Shopping</option>
-          <option value="Bills">Bills</option>
-          <option value="Other">Other</option>
+          <option value="">{t('expenses.allCategories')}</option>
+          <option value="Food">{t(getCategoryTranslationKey('Food'))}</option>
+          <option value="Transportation">{t(getCategoryTranslationKey('Transportation'))}</option>
+          <option value="Entertainment">{t(getCategoryTranslationKey('Entertainment'))}</option>
+          <option value="Shopping">{t(getCategoryTranslationKey('Shopping'))}</option>
+          <option value="Bills">{t(getCategoryTranslationKey('Bills'))}</option>
+          <option value="Other">{t(getCategoryTranslationKey('Other'))}</option>
         </Select>
 
         <Input
           type="date"
-          placeholder="Start date"
+          placeholder={t('expenses.startDate')}
           value={startDate}
           onChange={(e) => setStartDate(e.target.value)}
         />
 
         <Input
           type="date"
-          placeholder="End date"
+          placeholder={t('expenses.endDate')}
           value={endDate}
           onChange={(e) => setEndDate(e.target.value)}
         />
@@ -128,10 +131,10 @@ export const ExpenseList: FC<ExpenseListProps> = ({
 
       <div className="flex gap-2">
         <Button variant="secondary" size="sm" onClick={handleDateRangeFilter}>
-          Apply Date Filter
+          {t('expenses.applyDateFilter')}
         </Button>
         <Button variant="ghost" size="sm" onClick={handleClearFilters}>
-          Clear Filters
+          {t('expenses.clearFilters')}
         </Button>
       </div>
 
@@ -139,8 +142,8 @@ export const ExpenseList: FC<ExpenseListProps> = ({
       <div className="space-y-3">
         {expenses.length === 0 ? (
           <div className="text-center py-12 text-gray-500 dark:text-gray-400">
-            <p className="text-lg">No expenses found</p>
-            <p className="text-sm mt-2">Add your first expense to get started</p>
+            <p className="text-lg">{t('expenses.noExpenses')}</p>
+            <p className="text-sm mt-2">{t('expenses.addFirstExpense')}</p>
           </div>
         ) : (
           expenses.map((expense) => (
@@ -161,7 +164,7 @@ export const ExpenseList: FC<ExpenseListProps> = ({
                           expense.category
                         )}`}
                       >
-                        {expense.category}
+                        {t(getCategoryTranslationKey(expense.category))}
                       </span>
                     </div>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -181,7 +184,7 @@ export const ExpenseList: FC<ExpenseListProps> = ({
                     <button
                       onClick={() => onEdit(expense)}
                       className="p-2 text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-lg transition-colors"
-                      title="Edit expense"
+                      title={t('expenses.editTooltip')}
                     >
                       <svg
                         className="w-4 h-4"
@@ -204,7 +207,7 @@ export const ExpenseList: FC<ExpenseListProps> = ({
                           ? 'bg-red-600 text-white'
                           : 'text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20'
                       }`}
-                      title={deleteConfirm === expense.id ? 'Click again to confirm' : 'Delete expense'}
+                      title={deleteConfirm === expense.id ? t('expenses.confirmDelete') : t('expenses.deleteTooltip')}
                     >
                       <svg
                         className="w-4 h-4"
