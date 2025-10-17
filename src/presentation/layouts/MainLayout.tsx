@@ -27,7 +27,7 @@ export const MainLayout: FC<MainLayoutProps> = ({ children, onExport }) => {
               <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center">
                 <span className="text-white text-xl font-bold">💰</span>
               </div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 hidden md:bolc">
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 hidden md:block">
                 {t('common.appName')}
               </h1>
             </div>
