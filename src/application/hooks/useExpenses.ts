@@ -125,9 +125,12 @@ export const useExpenses = () => {
     [repository]
   );
 
-  const exportToCSV = useCallback(() => {
+  const exportToCSV = useCallback(async () => {
+    // Always fetch fresh data from repository for export
+    const allExpenses = await repository.findAll();
+
     const headers = ['Date', 'Category', 'Amount', 'Description'];
-    const rows = expenses.map((expense) => [
+    const rows = allExpenses.map((expense) => [
       expense.date,
       expense.category,
       expense.amount.toFixed(2),
@@ -146,7 +149,7 @@ export const useExpenses = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  }, [expenses]);
+  }, [repository]);
 
   useEffect(() => {
     initializeDatabase();

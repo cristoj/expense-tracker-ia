@@ -61,9 +61,13 @@ export const ExpensesPage: FC = () => {
 
   const handleSearch = useCallback(
     (searchTerm: string) => {
-      const newFilters = { ...filters, searchTerm };
+      const newFilters = { ...filters, searchTerm: searchTerm || undefined };
       setFilters(newFilters);
-      if (searchTerm) {
+
+      // Check if there are any active filters
+      const hasActiveFilters = newFilters.searchTerm || newFilters.category || newFilters.startDate || newFilters.endDate;
+
+      if (hasActiveFilters) {
         filterExpenses(newFilters);
       } else {
         loadExpenses();
@@ -76,7 +80,11 @@ export const ExpensesPage: FC = () => {
     (category: ExpenseCategory | '') => {
       const newFilters = { ...filters, category: category || undefined };
       setFilters(newFilters);
-      if (category) {
+
+      // Check if there are any active filters
+      const hasActiveFilters = newFilters.searchTerm || newFilters.category || newFilters.startDate || newFilters.endDate;
+
+      if (hasActiveFilters) {
         filterExpenses(newFilters);
       } else {
         loadExpenses();
@@ -93,7 +101,11 @@ export const ExpensesPage: FC = () => {
         endDate: endDate || undefined,
       };
       setFilters(newFilters);
-      if (startDate || endDate) {
+
+      // Check if there are any active filters
+      const hasActiveFilters = newFilters.searchTerm || newFilters.category || newFilters.startDate || newFilters.endDate;
+
+      if (hasActiveFilters) {
         filterExpenses(newFilters);
       } else {
         loadExpenses();
