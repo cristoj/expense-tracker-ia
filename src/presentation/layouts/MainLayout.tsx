@@ -1,19 +1,20 @@
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../application/hooks/useTheme';
 import { useLanguage } from '../../application/hooks/useLanguage';
+import { AdvancedExportModal } from '../components/features/AdvancedExportModal';
 
 interface MainLayoutProps {
   children: ReactNode;
-  onExport: () => void;
 }
 
-export const MainLayout: FC<MainLayoutProps> = ({ children, onExport }) => {
+export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
   const { language, toggleLanguage } = useLanguage();
   const location = useLocation();
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -34,8 +35,8 @@ export const MainLayout: FC<MainLayoutProps> = ({ children, onExport }) => {
 
             <div className="flex items-center gap-4">
               <button
-                onClick={onExport}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                onClick={() => setIsExportModalOpen(true)}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 rounded-lg transition-all shadow-sm hover:shadow-md"
               >
                 <svg
                   className="w-5 h-5"
@@ -50,7 +51,8 @@ export const MainLayout: FC<MainLayoutProps> = ({ children, onExport }) => {
                     d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                   />
                 </svg>
-                {t('nav.exportCSV')}
+                <span className="hidden md:inline">{t('nav.exportCSV')}</span>
+                <span className="md:hidden">Export</span>
               </button>
 
               {/* Language Toggle */}
@@ -155,6 +157,9 @@ export const MainLayout: FC<MainLayoutProps> = ({ children, onExport }) => {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {children}
       </main>
+
+      {/* Advanced Export Modal */}
+      <AdvancedExportModal isOpen={isExportModalOpen} onClose={() => setIsExportModalOpen(false)} />
     </div>
   );
 };

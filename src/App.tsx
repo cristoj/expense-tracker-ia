@@ -6,11 +6,11 @@ import { AddExpensePage } from './presentation/pages/AddExpensePage';
 import { useExpenses } from './application/hooks/useExpenses';
 
 function App() {
-  const { exportToCSV, error } = useExpenses();
+  const { error } = useExpenses();
 
   return (
     <Router>
-      <MainLayout onExport={exportToCSV}>
+      <MainLayout>
         {error && (
           <div className="mb-6 p-4 bg-red-100 dark:bg-red-900/30 border border-red-400 dark:border-red-700 text-red-800 dark:text-red-200 rounded-lg">
             <p className="font-semibold">Error</p>
