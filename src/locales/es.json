@@ -42,7 +42,7 @@
   "expenses": {
     "title": "Todos los Gastos",
     "subtitle": "Ver y administrar todos tus gastos",
-    "noExpensesFound": "No se encontraron gastos",
+    "noExpenses": "No se encontraron gastos",
     "addFirstExpense": "Añade tu primer gasto para comenzar",
     "searchPlaceholder": "Buscar descripción...",
     "allCategories": "Todas las Categorías",
@@ -50,9 +50,9 @@
     "endDate": "Fecha fin",
     "applyDateFilter": "Aplicar Filtro de Fecha",
     "clearFilters": "Limpiar Filtros",
-    "editExpense": "Editar gasto",
-    "deleteExpense": "Eliminar gasto",
-    "clickAgainToConfirm": "Haz clic de nuevo para confirmar"
+    "editTooltip": "Editar gasto",
+    "deleteTooltip": "Eliminar gasto",
+    "confirmDelete": "Haz clic de nuevo para confirmar"
   },
   "addExpense": {
     "title": "Añadir Nuevo Gasto",
@@ -63,7 +63,7 @@
     "category": "Categoría",
     "description": "Descripción",
     "descriptionPlaceholder": "Ingresa la descripción del gasto...",
-    "addButton": "Añadir Gasto"
+    "submitButton": "Añadir Gasto"
   },
   "editExpense": {
     "title": "Editar Gasto",
@@ -71,7 +71,8 @@
   },
   "validation": {
     "dateRequired": "La fecha es requerida",
-    "amountRequired": "La cantidad debe ser mayor que 0",
+    "amountRequired": "La cantidad es requerida",
+    "amountGreaterThanZero": "La cantidad debe ser mayor que 0",
     "amountPositive": "La cantidad debe ser mayor que 0",
     "descriptionRequired": "La descripción es requerida"
   },

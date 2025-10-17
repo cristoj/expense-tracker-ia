@@ -42,7 +42,7 @@
   "expenses": {
     "title": "All Expenses",
     "subtitle": "View and manage all your expenses",
-    "noExpensesFound": "No expenses found",
+    "noExpenses": "No expenses found",
     "addFirstExpense": "Add your first expense to get started",
     "searchPlaceholder": "Search description...",
     "allCategories": "All Categories",
@@ -50,9 +50,9 @@
     "endDate": "End date",
     "applyDateFilter": "Apply Date Filter",
     "clearFilters": "Clear Filters",
-    "editExpense": "Edit expense",
-    "deleteExpense": "Delete expense",
-    "clickAgainToConfirm": "Click again to confirm"
+    "editTooltip": "Edit expense",
+    "deleteTooltip": "Delete expense",
+    "confirmDelete": "Click again to confirm"
   },
   "addExpense": {
     "title": "Add New Expense",
@@ -63,7 +63,7 @@
     "category": "Category",
     "description": "Description",
     "descriptionPlaceholder": "Enter expense description...",
-    "addButton": "Add Expense"
+    "submitButton": "Add Expense"
   },
   "editExpense": {
     "title": "Edit Expense",
@@ -71,7 +71,8 @@
   },
   "validation": {
     "dateRequired": "Date is required",
-    "amountRequired": "Amount must be greater than 0",
+    "amountRequired": "Amount is required",
+    "amountGreaterThanZero": "Amount must be greater than 0",
     "amountPositive": "Amount must be greater than 0",
     "descriptionRequired": "Description is required"
   },
