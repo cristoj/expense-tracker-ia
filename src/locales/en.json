@@ -1,0 +1,93 @@
+{
+  "common": {
+    "appName": "Expense Tracker",
+    "loading": "Loading...",
+    "error": "Error",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "apply": "Apply",
+    "export": "Export",
+    "close": "Close"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "allExpenses": "All Expenses",
+    "addExpense": "Add Expense",
+    "exportCSV": "Export CSV"
+  },
+  "categories": {
+    "Food": "Food",
+    "Transportation": "Transportation",
+    "Entertainment": "Entertainment",
+    "Shopping": "Shopping",
+    "Bills": "Bills",
+    "Other": "Other"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Overview of your spending habits",
+    "totalSpent": "Total Spent",
+    "thisMonth": "This Month",
+    "totalExpenses": "Total Expenses",
+    "spendingByCategory": "Spending by Category",
+    "categoryBreakdown": "Category Breakdown",
+    "topCategories": "Top Spending Categories",
+    "noExpenses": "No expenses recorded yet"
+  },
+  "expenses": {
+    "title": "All Expenses",
+    "subtitle": "View and manage all your expenses",
+    "noExpensesFound": "No expenses found",
+    "addFirstExpense": "Add your first expense to get started",
+    "searchPlaceholder": "Search description...",
+    "allCategories": "All Categories",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "applyDateFilter": "Apply Date Filter",
+    "clearFilters": "Clear Filters",
+    "editExpense": "Edit expense",
+    "deleteExpense": "Delete expense",
+    "clickAgainToConfirm": "Click again to confirm"
+  },
+  "addExpense": {
+    "title": "Add New Expense",
+    "subtitle": "Record a new expense in your tracker",
+    "successMessage": "Expense added successfully!",
+    "date": "Date",
+    "amount": "Amount",
+    "category": "Category",
+    "description": "Description",
+    "descriptionPlaceholder": "Enter expense description...",
+    "addButton": "Add Expense"
+  },
+  "editExpense": {
+    "title": "Edit Expense",
+    "updateButton": "Update Expense"
+  },
+  "validation": {
+    "dateRequired": "Date is required",
+    "amountRequired": "Amount must be greater than 0",
+    "amountPositive": "Amount must be greater than 0",
+    "descriptionRequired": "Description is required"
+  },
+  "errors": {
+    "failedToLoad": "Failed to load",
+    "failedToSave": "Failed to save",
+    "failedToUpdate": "Failed to update",
+    "failedToDelete": "Failed to delete",
+    "databaseInit": "Database initialization failed"
+  },
+  "theme": {
+    "light": "Switch to dark mode",
+    "dark": "Switch to light mode"
+  },
+  "language": {
+    "spanish": "Spanish",
+    "english": "English"
+  }
+}

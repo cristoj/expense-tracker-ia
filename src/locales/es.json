@@ -1,0 +1,93 @@
+{
+  "common": {
+    "appName": "Gestor de Gastos",
+    "loading": "Cargando...",
+    "error": "Error",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "clear": "Limpiar",
+    "apply": "Aplicar",
+    "export": "Exportar",
+    "close": "Cerrar"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "allExpenses": "Todos los Gastos",
+    "addExpense": "Añadir Gasto",
+    "exportCSV": "Exportar CSV"
+  },
+  "categories": {
+    "Food": "Comida",
+    "Transportation": "Transporte",
+    "Entertainment": "Entretenimiento",
+    "Shopping": "Compras",
+    "Bills": "Facturas",
+    "Other": "Otros"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Resumen de tus hábitos de gasto",
+    "totalSpent": "Total Gastado",
+    "thisMonth": "Este Mes",
+    "totalExpenses": "Total de Gastos",
+    "spendingByCategory": "Gastos por Categoría",
+    "categoryBreakdown": "Desglose por Categoría",
+    "topCategories": "Principales Categorías de Gasto",
+    "noExpenses": "Aún no hay gastos registrados"
+  },
+  "expenses": {
+    "title": "Todos los Gastos",
+    "subtitle": "Ver y administrar todos tus gastos",
+    "noExpensesFound": "No se encontraron gastos",
+    "addFirstExpense": "Añade tu primer gasto para comenzar",
+    "searchPlaceholder": "Buscar descripción...",
+    "allCategories": "Todas las Categorías",
+    "startDate": "Fecha inicio",
+    "endDate": "Fecha fin",
+    "applyDateFilter": "Aplicar Filtro de Fecha",
+    "clearFilters": "Limpiar Filtros",
+    "editExpense": "Editar gasto",
+    "deleteExpense": "Eliminar gasto",
+    "clickAgainToConfirm": "Haz clic de nuevo para confirmar"
+  },
+  "addExpense": {
+    "title": "Añadir Nuevo Gasto",
+    "subtitle": "Registrar un nuevo gasto en tu gestor",
+    "successMessage": "¡Gasto añadido exitosamente!",
+    "date": "Fecha",
+    "amount": "Cantidad",
+    "category": "Categoría",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Ingresa la descripción del gasto...",
+    "addButton": "Añadir Gasto"
+  },
+  "editExpense": {
+    "title": "Editar Gasto",
+    "updateButton": "Actualizar Gasto"
+  },
+  "validation": {
+    "dateRequired": "La fecha es requerida",
+    "amountRequired": "La cantidad debe ser mayor que 0",
+    "amountPositive": "La cantidad debe ser mayor que 0",
+    "descriptionRequired": "La descripción es requerida"
+  },
+  "errors": {
+    "failedToLoad": "Error al cargar",
+    "failedToSave": "Error al guardar",
+    "failedToUpdate": "Error al actualizar",
+    "failedToDelete": "Error al eliminar",
+    "databaseInit": "Error al inicializar la base de datos"
+  },
+  "theme": {
+    "light": "Cambiar a modo oscuro",
+    "dark": "Cambiar a modo claro"
+  },
+  "language": {
+    "spanish": "Español",
+    "english": "Inglés"
+  }
+}
