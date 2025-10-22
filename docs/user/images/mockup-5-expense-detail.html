@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt Attachment Mockup 5 - Expense Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .receipt-thumbnail {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .receipt-thumbnail:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="max-w-2xl w-full bg-white rounded-lg shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-5 flex items-center justify-between">
+            <h2 class="text-white text-xl font-bold">Detalle del Gasto</h2>
+            <button class="text-white hover:text-gray-200 transition-colors">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6 space-y-6">
+            <!-- Amount -->
+            <div class="text-center py-4">
+                <p class="text-gray-600 text-sm mb-2">Monto Total</p>
+                <p class="text-5xl font-bold text-gray-800">$45.50</p>
+            </div>
+
+            <!-- Expense Details -->
+            <div class="grid grid-cols-2 gap-4 py-4 border-t border-gray-200">
+                <div>
+                    <p class="text-gray-500 text-sm mb-1">Categoría</p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-utensils text-orange-600"></i>
+                        </div>
+                        <span class="font-medium text-gray-800">Comida</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-sm mb-1">Fecha</p>
+                    <p class="font-medium text-gray-800">22 de octubre, 2025</p>
+                </div>
+                <div class="col-span-2">
+                    <p class="text-gray-500 text-sm mb-1">Descripción</p>
+                    <p class="font-medium text-gray-800">Almuerzo en restaurante</p>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-sm mb-1">Creado</p>
+                    <p class="text-gray-700 text-sm">22 oct, 2025 - 14:30</p>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-sm mb-1">Actualizado</p>
+                    <p class="text-gray-700 text-sm">22 oct, 2025 - 14:30</p>
+                </div>
+            </div>
+
+            <!-- Receipt Section -->
+            <div class="border-t border-gray-200 pt-6">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fas fa-receipt text-gray-600"></i>
+                    <h3 class="font-semibold text-gray-800">Recibo Adjunto</h3>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                    <div class="flex items-start gap-4">
+                        <!-- Thumbnail -->
+                        <div class="receipt-thumbnail flex-shrink-0">
+                            <i class="fas fa-file-image text-white text-4xl"></i>
+                        </div>
+
+                        <!-- Info and Actions -->
+                        <div class="flex-grow">
+                            <p class="font-medium text-gray-800 mb-1">recibo_restaurante.jpg</p>
+                            <p class="text-gray-600 text-sm mb-4">125 KB • Imagen JPEG</p>
+
+                            <div class="flex flex-wrap gap-2">
+                                <button class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium">
+                                    <i class="fas fa-eye mr-2"></i>
+                                    Ver Recibo
+                                </button>
+                                <button class="inline-flex items-center px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium">
+                                    <i class="fas fa-download mr-2"></i>
+                                    Descargar
+                                </button>
+                                <button class="inline-flex items-center px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium">
+                                    <i class="fas fa-share mr-2"></i>
+                                    Compartir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-between">
+            <button class="inline-flex items-center px-5 py-2.5 text-red-600 bg-white border border-red-300 rounded-lg hover:bg-red-50 transition-colors font-medium">
+                <i class="fas fa-trash mr-2"></i>
+                Eliminar Gasto
+            </button>
+            <div class="flex gap-2">
+                <button class="px-5 py-2.5 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+                    Cerrar
+                </button>
+                <button class="inline-flex items-center px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                    <i class="fas fa-edit mr-2"></i>
+                    Editar
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

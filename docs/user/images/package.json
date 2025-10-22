@@ -1,0 +1,15 @@
+{
+  "name": "images",
+  "version": "1.0.0",
+  "description": "This directory contains HTML mockups for the receipt attachment feature in the Expense Tracker AI application.",
+  "main": "convert-to-png.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer": "^24.26.0"
+  }
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt Attachment Mockup 4 - Expense List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f3f4f6;
+            padding: 40px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Mis Gastos</h1>
+                    <p class="text-gray-600 mt-1">Octubre 2025</p>
+                </div>
+                <button class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm">
+                    <i class="fas fa-plus mr-2"></i>
+                    Nuevo Gasto
+                </button>
+            </div>
+        </div>
+
+        <!-- Expense List -->
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                <h2 class="font-semibold text-gray-800">Lista de Gastos</h2>
+            </div>
+
+            <div class="divide-y divide-gray-200">
+                <!-- Expense Item 1 - WITH RECEIPT -->
+                <div class="px-6 py-4 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4 flex-grow">
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-utensils text-orange-600 text-xl"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-medium text-gray-800">Almuerzo en restaurante</h3>
+                                    <i class="fas fa-paperclip text-blue-600" title="Recibo adjunto"></i>
+                                </div>
+                                <p class="text-gray-500 text-sm">Comida • 22 oct, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="text-xl font-semibold text-gray-800">$45.50</span>
+                            <div class="flex gap-2">
+                                <button class="p-2 text-gray-600 hover:text-blue-600 transition-colors">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-gray-600 hover:text-red-600 transition-colors">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expense Item 2 - NO RECEIPT -->
+                <div class="px-6 py-4 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4 flex-grow">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-bus text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-medium text-gray-800">Transporte público</h3>
+                                </div>
+                                <p class="text-gray-500 text-sm">Transporte • 21 oct, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="text-xl font-semibold text-gray-800">$12.00</span>
+                            <div class="flex gap-2">
+                                <button class="p-2 text-gray-600 hover:text-blue-600 transition-colors">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-gray-600 hover:text-red-600 transition-colors">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expense Item 3 - WITH RECEIPT -->
+                <div class="px-6 py-4 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4 flex-grow">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shopping-bag text-purple-600 text-xl"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-medium text-gray-800">Compras en supermercado</h3>
+                                    <i class="fas fa-paperclip text-blue-600" title="Recibo adjunto"></i>
+                                </div>
+                                <p class="text-gray-500 text-sm">Compras • 20 oct, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="text-xl font-semibold text-gray-800">$87.30</span>
+                            <div class="flex gap-2">
+                                <button class="p-2 text-gray-600 hover:text-blue-600 transition-colors">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-gray-600 hover:text-red-600 transition-colors">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expense Item 4 - WITH RECEIPT -->
+                <div class="px-6 py-4 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4 flex-grow">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-file-invoice text-red-600 text-xl"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-medium text-gray-800">Factura de electricidad</h3>
+                                    <i class="fas fa-paperclip text-blue-600" title="Recibo adjunto"></i>
+                                </div>
+                                <p class="text-gray-500 text-sm">Facturas • 18 oct, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="text-xl font-semibold text-gray-800">$125.00</span>
+                            <div class="flex gap-2">
+                                <button class="p-2 text-gray-600 hover:text-blue-600 transition-colors">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-gray-600 hover:text-red-600 transition-colors">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expense Item 5 - NO RECEIPT -->
+                <div class="px-6 py-4 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4 flex-grow">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-film text-green-600 text-xl"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-medium text-gray-800">Cine con amigos</h3>
+                                </div>
+                                <p class="text-gray-500 text-sm">Entretenimiento • 15 oct, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="text-xl font-semibold text-gray-800">$28.00</span>
+                            <div class="flex gap-2">
+                                <button class="p-2 text-gray-600 hover:text-blue-600 transition-colors">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-gray-600 hover:text-red-600 transition-colors">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div class="flex items-center gap-2 text-blue-800">
+                <i class="fas fa-paperclip"></i>
+                <span class="text-sm font-medium">El icono de clip indica que el gasto tiene un recibo adjunto</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

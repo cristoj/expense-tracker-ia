@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt Attachment Mockup 6 - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f3f4f6;
+            padding: 40px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Panel de Control</h1>
+            <p class="text-gray-600 mt-1">Resumen de tus gastos - Octubre 2025</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Total Expenses Card -->
+            <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-blue-600">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-gray-600 text-sm font-medium">Total Gastado</p>
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-blue-600"></i>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-gray-800">$1,247.80</p>
+                <p class="text-green-600 text-sm mt-2">
+                    <i class="fas fa-arrow-down mr-1"></i>
+                    12% menos que el mes anterior
+                </p>
+            </div>
+
+            <!-- Expense Count Card -->
+            <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-purple-600">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-gray-600 text-sm font-medium">Número de Gastos</p>
+                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-receipt text-purple-600"></i>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-gray-800">45</p>
+                <p class="text-gray-600 text-sm mt-2">
+                    Promedio: $27.73 por gasto
+                </p>
+            </div>
+
+            <!-- Receipts Attached Card - NEW -->
+            <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-green-600">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-gray-600 text-sm font-medium">Recibos Adjuntos</p>
+                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-paperclip text-green-600"></i>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-gray-800">32</p>
+                <p class="text-green-600 text-sm mt-2">
+                    <i class="fas fa-check mr-1"></i>
+                    71% con documentación
+                </p>
+            </div>
+
+            <!-- Average Expense Card -->
+            <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-orange-600">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-gray-600 text-sm font-medium">Categoría Principal</p>
+                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-utensils text-orange-600"></i>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-gray-800">$456.20</p>
+                <p class="text-gray-600 text-sm mt-2">
+                    Comida (36.6% del total)
+                </p>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Category Distribution -->
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Gastos por Categoría</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">Comida</span>
+                            <span class="font-medium text-gray-800">$456.20</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-orange-600 h-2 rounded-full" style="width: 36.6%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">Transporte</span>
+                            <span class="font-medium text-gray-800">$298.50</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 23.9%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">Entretenimiento</span>
+                            <span class="font-medium text-gray-800">$187.30</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">Compras</span>
+                            <span class="font-medium text-gray-800">$168.80</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-600 h-2 rounded-full" style="width: 13.5%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">Facturas</span>
+                            <span class="font-medium text-gray-800">$137.00</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-red-600 h-2 rounded-full" style="width: 11%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Expenses with Receipts -->
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Gastos Recientes con Recibos</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-utensils text-orange-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800 text-sm">Almuerzo en restaurante</p>
+                                <p class="text-gray-500 text-xs">22 oct, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-paperclip text-blue-600"></i>
+                            <span class="font-semibold text-gray-800">$45.50</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shopping-bag text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800 text-sm">Compras en supermercado</p>
+                                <p class="text-gray-500 text-xs">20 oct, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-paperclip text-blue-600"></i>
+                            <span class="font-semibold text-gray-800">$87.30</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-file-invoice text-red-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800 text-sm">Factura de electricidad</p>
+                                <p class="text-gray-500 text-xs">18 oct, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-paperclip text-blue-600"></i>
+                            <span class="font-semibold text-gray-800">$125.00</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-coffee text-orange-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800 text-sm">Café con cliente</p>
+                                <p class="text-gray-500 text-xs">17 oct, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-paperclip text-blue-600"></i>
+                            <span class="font-semibold text-gray-800">$18.50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentation Status Card -->
+        <div class="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-lg p-6">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-check-circle text-white text-2xl"></i>
+                </div>
+                <div class="flex-grow">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Estado de Documentación</h3>
+                    <p class="text-gray-700 mb-3">Tienes un excelente nivel de documentación de tus gastos. ¡Sigue así!</p>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="bg-white rounded-lg p-3">
+                            <p class="text-2xl font-bold text-green-600">32</p>
+                            <p class="text-xs text-gray-600">Con recibo</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <p class="text-2xl font-bold text-orange-600">13</p>
+                            <p class="text-xs text-gray-600">Sin recibo</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <p class="text-2xl font-bold text-blue-600">71%</p>
+                            <p class="text-xs text-gray-600">Documentado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

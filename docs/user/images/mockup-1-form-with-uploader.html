@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt Attachment Mockup 1 - Form with Uploader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f3f4f6;
+            padding: 40px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Agregar Nuevo Gasto</h2>
+
+        <form class="space-y-6">
+            <!-- Amount -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Monto</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
+                    <input type="number" class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="0.00" value="45.50">
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Categoría</label>
+                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">Seleccionar categoría</option>
+                    <option value="food" selected>Comida</option>
+                    <option value="transportation">Transporte</option>
+                    <option value="entertainment">Entretenimiento</option>
+                    <option value="shopping">Compras</option>
+                    <option value="bills">Facturas</option>
+                    <option value="other">Otro</option>
+                </select>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Descripción</label>
+                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Descripción del gasto" value="Almuerzo en restaurante">
+            </div>
+
+            <!-- Date -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Fecha</label>
+                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="2025-10-22">
+            </div>
+
+            <!-- Receipt Upload Section - NEW -->
+            <div class="border-t border-gray-200 pt-6">
+                <label class="block text-sm font-medium text-gray-700 mb-3">
+                    <i class="fas fa-receipt mr-2 text-gray-600"></i>Adjuntar Recibo
+                </label>
+
+                <!-- Drop Zone -->
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-gray-50 hover:bg-gray-100 transition-colors">
+                    <div class="flex justify-center mb-4">
+                        <i class="fas fa-cloud-upload-alt text-5xl text-gray-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-lg">Capturar con cámara o Seleccionar archivo</p>
+                    <p class="text-gray-500 text-sm mb-6">Formatos: JPG, PNG, PDF (Máx. 5 MB)</p>
+
+                    <div class="flex justify-center gap-3">
+                        <button type="button" class="inline-flex items-center px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm">
+                            <i class="fas fa-camera mr-2"></i>
+                            Capturar Foto
+                        </button>
+                        <button type="button" class="inline-flex items-center px-5 py-2.5 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium shadow-sm">
+                            <i class="fas fa-folder-open mr-2"></i>
+                            Seleccionar Archivo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="button" class="px-6 py-2.5 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+                    Cancelar
+                </button>
+                <button type="submit" class="px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm">
+                    Guardar Gasto
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
