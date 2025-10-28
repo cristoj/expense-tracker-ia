@@ -14,13 +14,15 @@ export const AddExpensePage: FC = () => {
 
   const handleSubmit = async (expense: CreateExpenseDTO) => {
     try {
-      await addExpense(expense);
+      const createdExpense = await addExpense(expense);
       setShowSuccess(true);
       setTimeout(() => {
         setShowSuccess(false);
       }, 3000);
+      return { id: createdExpense.id };
     } catch (error) {
       console.error('Failed to add expense:', error);
+      throw error;
     }
   };
 

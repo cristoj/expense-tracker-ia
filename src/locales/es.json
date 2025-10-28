@@ -12,7 +12,8 @@
     "clear": "Limpiar",
     "apply": "Aplicar",
     "export": "Exportar",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "optional": "opcional"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -90,5 +91,18 @@
   "language": {
     "spanish": "Español",
     "english": "Inglés"
+  },
+  "receipt": {
+    "label": "Recibo",
+    "dropzoneText": "Captura o selecciona una imagen del recibo",
+    "formatInfo": "JPG, PNG hasta 5MB",
+    "capturePhoto": "Capturar Foto",
+    "selectFile": "Seleccionar Archivo",
+    "uploading": "Subiendo",
+    "preview": "Vista Previa",
+    "previewTitle": "Vista Previa del Recibo",
+    "uploaded": "Subido",
+    "size": "Tamaño",
+    "download": "Descargar"
   }
 }

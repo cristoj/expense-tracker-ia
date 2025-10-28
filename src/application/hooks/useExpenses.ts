@@ -34,7 +34,7 @@ export const useExpenses = () => {
   }, [repository]);
 
   const addExpense = useCallback(
-    async (dto: CreateExpenseDTO) => {
+    async (dto: CreateExpenseDTO): Promise<Expense> => {
       try {
         setError(null);
         const expense = Expense.create(dto);
@@ -46,6 +46,7 @@ export const useExpenses = () => {
 
         await repository.save(expense);
         await loadExpenses();
+        return expense;
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Failed to add expense';
         setError(errorMessage);

@@ -47,6 +47,7 @@ export class DatabaseService {
   private createTables(): void {
     if (!this.db) throw new Error('Database not initialized');
 
+    // Create expenses table
     this.db.run(`
       CREATE TABLE IF NOT EXISTS expenses (
         id TEXT PRIMARY KEY,
@@ -57,6 +58,26 @@ export class DatabaseService {
         createdAt TEXT NOT NULL,
         updatedAt TEXT NOT NULL
       )
+    `);
+
+    // Create receipts table
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS receipts (
+        id TEXT PRIMARY KEY,
+        expenseId TEXT NOT NULL,
+        fileName TEXT NOT NULL,
+        fileSize INTEGER NOT NULL,
+        mimeType TEXT NOT NULL,
+        storagePath TEXT NOT NULL,
+        uploadedAt TEXT NOT NULL,
+        FOREIGN KEY (expenseId) REFERENCES expenses(id) ON DELETE CASCADE
+      )
+    `);
+
+    // Create index for faster queries
+    this.db.run(`
+      CREATE INDEX IF NOT EXISTS idx_receipts_expenseId
+      ON receipts(expenseId)
     `);
 
     this.saveToLocalStorage();
@@ -83,6 +104,7 @@ export class DatabaseService {
   async reset(): Promise<void> {
     if (!this.db) return;
 
+    this.db.run('DROP TABLE IF EXISTS receipts');
     this.db.run('DROP TABLE IF EXISTS expenses');
     this.createTables();
   }

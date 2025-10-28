@@ -5,9 +5,14 @@ import { Input } from '../ui/Input';
 import { Select } from '../ui/Select';
 import { Button } from '../ui/Button';
 import { getCategoryTranslationKey } from '../../../utils/categoryTranslation';
+import { ReceiptUploader } from './ReceiptUploader';
+import { ReceiptThumbnail } from './ReceiptThumbnail';
+import { ReceiptPreviewModal } from './ReceiptPreviewModal';
+import { useReceipts } from '../../../application/hooks/useReceipts';
+import { Receipt } from '../../../domain/entities/Receipt';
 
 interface ExpenseFormProps {
-  onSubmit: (expense: CreateExpenseDTO) => Promise<void>;
+  onSubmit: (expense: CreateExpenseDTO) => Promise<{ id: string }>;
   onCancel?: () => void;
 }
 
@@ -22,6 +27,7 @@ const categories: ExpenseCategory[] = [
 
 export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
   const { t } = useTranslation();
+  const { addReceipt, deleteReceipt } = useReceipts();
   const [formData, setFormData] = useState<CreateExpenseDTO>({
     date: new Date().toISOString().split('T')[0],
     amount: 0,
@@ -31,6 +37,9 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
 
   const [errors, setErrors] = useState<Partial<Record<keyof CreateExpenseDTO, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [receiptFile, setReceiptFile] = useState<File | null>(null);
+  const [uploadedReceipt, setUploadedReceipt] = useState<Receipt | null>(null);
+  const [showPreview, setShowPreview] = useState(false);
 
   const validate = (): boolean => {
     const newErrors: Partial<Record<keyof CreateExpenseDTO, string>> = {};
@@ -51,6 +60,22 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
     return Object.keys(newErrors).length === 0;
   };
 
+  const handleReceiptUpload = async (file: File) => {
+    setReceiptFile(file);
+  };
+
+  const handleDeleteReceipt = async () => {
+    if (uploadedReceipt) {
+      try {
+        await deleteReceipt(uploadedReceipt.id);
+        setUploadedReceipt(null);
+      } catch (error) {
+        console.error('Failed to delete receipt:', error);
+      }
+    }
+    setReceiptFile(null);
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
@@ -58,7 +83,26 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
 
     setIsSubmitting(true);
     try {
-      await onSubmit(formData);
+      // Crear el gasto y obtener su ID
+      const createdExpense = await onSubmit(formData);
+
+      // Si hay un archivo de recibo, subirlo con el ID del gasto
+      if (receiptFile && createdExpense.id) {
+        try {
+          const receipt = await addReceipt({
+            expenseId: createdExpense.id,
+            fileName: receiptFile.name,
+            fileSize: receiptFile.size,
+            mimeType: receiptFile.type,
+            file: receiptFile,
+          });
+          setUploadedReceipt(receipt);
+        } catch (error) {
+          console.error('Failed to upload receipt:', error);
+          // No fallar todo si solo el recibo falla
+        }
+      }
+
       // Reset form
       setFormData({
         date: new Date().toISOString().split('T')[0],
@@ -67,6 +111,8 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
         description: '',
       });
       setErrors({});
+      setReceiptFile(null);
+      setUploadedReceipt(null);
     } catch (error) {
       console.error('Failed to submit expense:', error);
     } finally {
@@ -131,6 +177,44 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
           <span className="text-sm text-red-600 dark:text-red-400">{errors.description}</span>
         )}
       </div>
+
+      {/* Receipt section */}
+      {!uploadedReceipt && !receiptFile && (
+        <ReceiptUploader onUpload={handleReceiptUpload} disabled={isSubmitting} />
+      )}
+
+      {receiptFile && !uploadedReceipt && (
+        <div className="space-y-2">
+          <div className="text-sm text-green-600 dark:text-green-400 flex items-center justify-between">
+            <span>✅ {receiptFile.name} ({(receiptFile.size / 1024).toFixed(2)} KB)</span>
+            <button
+              type="button"
+              onClick={handleDeleteReceipt}
+              className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+            >
+              🗑️ {t('common.delete')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {uploadedReceipt && (
+        <>
+          <ReceiptThumbnail
+            receipt={uploadedReceipt}
+            onPreview={() => setShowPreview(true)}
+            onDelete={handleDeleteReceipt}
+            showActions={true}
+          />
+          {showPreview && (
+            <ReceiptPreviewModal
+              receipt={uploadedReceipt}
+              isOpen={showPreview}
+              onClose={() => setShowPreview(false)}
+            />
+          )}
+        </>
+      )}
 
       <div className="flex gap-3 pt-4">
         <Button type="submit" isLoading={isSubmitting} className="flex-1">
