@@ -2,6 +2,7 @@ import { FC, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Receipt } from '../../../domain/entities/Receipt';
 import { useReceipts } from '../../../application/hooks/useReceipts';
+import { FileText, Search, Trash2 } from 'lucide-react';
 
 interface ReceiptThumbnailProps {
   receipt: Receipt;
@@ -58,8 +59,9 @@ export const ReceiptThumbnail: FC<ReceiptThumbnailProps> = ({
 
       {/* Info */}
       <div className="text-sm">
-        <p className="font-medium text-gray-900 dark:text-gray-100 truncate">
-          📄 {receipt.fileName}
+        <p className="font-medium text-gray-900 dark:text-gray-100 truncate flex items-center gap-2">
+          <FileText className="w-4 h-4" />
+          {receipt.fileName}
         </p>
         <p className="text-gray-500 dark:text-gray-400">
           {receipt.getFileSizeFormatted()}
@@ -71,15 +73,17 @@ export const ReceiptThumbnail: FC<ReceiptThumbnailProps> = ({
         <div className="flex gap-2">
           <button
             onClick={onPreview}
-            className="flex-1 px-3 py-2 text-sm bg-primary-600 text-white rounded-md hover:bg-primary-700"
+            className="flex-1 px-3 py-2 text-sm bg-primary-600 text-white rounded-md hover:bg-primary-700 flex items-center justify-center gap-2"
           >
-            🔍 {t('receipt.preview')}
+            <Search className="w-4 h-4" />
+            {t('receipt.preview')}
           </button>
           <button
             onClick={onDelete}
-            className="px-3 py-2 text-sm bg-red-600 text-white rounded-md hover:bg-red-700"
+            className="px-3 py-2 text-sm bg-red-600 text-white rounded-md hover:bg-red-700 flex items-center justify-center gap-2"
           >
-            🗑️ {t('common.delete')}
+            <Trash2 className="w-4 h-4" />
+            {t('common.delete')}
           </button>
         </div>
       )}

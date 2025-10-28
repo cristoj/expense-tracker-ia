@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useState, ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Expense } from '../../../domain/entities/Expense';
 import { ExpenseCategory } from '../../../domain/types/Expense.types';
@@ -7,6 +7,7 @@ import { Input } from '../ui/Input';
 import { Select } from '../ui/Select';
 import { format } from 'date-fns';
 import { getCategoryTranslationKey } from '../../../utils/categoryTranslation';
+import { UtensilsCrossed, Car, Clapperboard, ShoppingBag, FileText, Wallet, Edit2, Trash2 } from 'lucide-react';
 
 interface ExpenseListProps {
   expenses: Expense[];
@@ -17,14 +18,14 @@ interface ExpenseListProps {
   onFilterDateRange: (start: string, end: string) => void;
 }
 
-const getCategoryIcon = (category: ExpenseCategory): string => {
-  const icons: Record<ExpenseCategory, string> = {
-    Food: '🍔',
-    Transportation: '🚗',
-    Entertainment: '🎬',
-    Shopping: '🛍️',
-    Bills: '📄',
-    Other: '💰',
+const getCategoryIcon = (category: ExpenseCategory): ReactElement => {
+  const icons: Record<ExpenseCategory, ReactElement> = {
+    Food: <UtensilsCrossed className="w-6 h-6" />,
+    Transportation: <Car className="w-6 h-6" />,
+    Entertainment: <Clapperboard className="w-6 h-6" />,
+    Shopping: <ShoppingBag className="w-6 h-6" />,
+    Bills: <FileText className="w-6 h-6" />,
+    Other: <Wallet className="w-6 h-6" />,
   };
   return icons[category];
 };
@@ -186,19 +187,7 @@ export const ExpenseList: FC<ExpenseListProps> = ({
                       className="p-2 text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-lg transition-colors"
                       title={t('expenses.editTooltip')}
                     >
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                        />
-                      </svg>
+                      <Edit2 className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => handleDelete(expense.id)}
@@ -209,19 +198,7 @@ export const ExpenseList: FC<ExpenseListProps> = ({
                       }`}
                       title={deleteConfirm === expense.id ? t('expenses.confirmDelete') : t('expenses.deleteTooltip')}
                     >
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                        />
-                      </svg>
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>

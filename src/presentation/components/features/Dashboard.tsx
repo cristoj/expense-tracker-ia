@@ -4,6 +4,7 @@ import { ExpenseSummary } from '../../../domain/types/Expense.types';
 import { Card } from '../ui/Card';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { getCategoryTranslationKey } from '../../../utils/categoryTranslation';
+import { DollarSign, Calendar, ClipboardList } from 'lucide-react';
 
 interface DashboardProps {
   summary: ExpenseSummary;
@@ -50,19 +51,7 @@ export const Dashboard: FC<DashboardProps> = ({ summary }) => {
               </p>
             </div>
             <div className="p-3 bg-primary-100 dark:bg-primary-900/30 rounded-full">
-              <svg
-                className="w-8 h-8 text-primary-600 dark:text-primary-400"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
+              <DollarSign className="w-8 h-8 text-primary-600 dark:text-primary-400" />
             </div>
           </div>
         </Card>
@@ -76,19 +65,7 @@ export const Dashboard: FC<DashboardProps> = ({ summary }) => {
               </p>
             </div>
             <div className="p-3 bg-green-100 dark:bg-green-900/30 rounded-full">
-              <svg
-                className="w-8 h-8 text-green-600 dark:text-green-400"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
+              <Calendar className="w-8 h-8 text-green-600 dark:text-green-400" />
             </div>
           </div>
         </Card>
@@ -102,19 +79,7 @@ export const Dashboard: FC<DashboardProps> = ({ summary }) => {
               </p>
             </div>
             <div className="p-3 bg-purple-100 dark:bg-purple-900/30 rounded-full">
-              <svg
-                className="w-8 h-8 text-purple-600 dark:text-purple-400"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                />
-              </svg>
+              <ClipboardList className="w-8 h-8 text-purple-600 dark:text-purple-400" />
             </div>
           </div>
         </Card>

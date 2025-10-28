@@ -2,6 +2,7 @@ import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useReceiptUpload } from '../../../application/hooks/useReceiptUpload';
 import { Button } from '../ui/Button';
+import { Camera, FolderOpen } from 'lucide-react';
 
 interface ReceiptUploaderProps {
   onUpload: (file: File) => Promise<void>;
@@ -36,7 +37,10 @@ export const ReceiptUploader: FC<ReceiptUploaderProps> = ({ onUpload, disabled }
         `}
       >
         <div className="space-y-2">
-          <div className="text-4xl">📷 📁</div>
+          <div className="flex justify-center gap-4 text-gray-400">
+            <Camera className="w-10 h-10" />
+            <FolderOpen className="w-10 h-10" />
+          </div>
           <p className="text-sm text-gray-600 dark:text-gray-400">
             {t('receipt.dropzoneText')}
           </p>
@@ -55,7 +59,8 @@ export const ReceiptUploader: FC<ReceiptUploaderProps> = ({ onUpload, disabled }
           disabled={disabled || uploading}
           className="flex-1"
         >
-          📷 {t('receipt.capturePhoto')}
+          <Camera className="w-4 h-4 mr-2" />
+          {t('receipt.capturePhoto')}
         </Button>
         <Button
           type="button"
@@ -64,7 +69,8 @@ export const ReceiptUploader: FC<ReceiptUploaderProps> = ({ onUpload, disabled }
           disabled={disabled || uploading}
           className="flex-1"
         >
-          📁 {t('receipt.selectFile')}
+          <FolderOpen className="w-4 h-4 mr-2" />
+          {t('receipt.selectFile')}
         </Button>
       </div>
 

@@ -10,6 +10,7 @@ import { ReceiptThumbnail } from './ReceiptThumbnail';
 import { ReceiptPreviewModal } from './ReceiptPreviewModal';
 import { useReceipts } from '../../../application/hooks/useReceipts';
 import { Receipt } from '../../../domain/entities/Receipt';
+import { CheckCircle, Trash2 } from 'lucide-react';
 
 interface ExpenseFormProps {
   onSubmit: (expense: CreateExpenseDTO) => Promise<{ id: string }>;
@@ -186,13 +187,17 @@ export const ExpenseForm: FC<ExpenseFormProps> = ({ onSubmit, onCancel }) => {
       {receiptFile && !uploadedReceipt && (
         <div className="space-y-2">
           <div className="text-sm text-green-600 dark:text-green-400 flex items-center justify-between">
-            <span>✅ {receiptFile.name} ({(receiptFile.size / 1024).toFixed(2)} KB)</span>
+            <span className="flex items-center gap-2">
+              <CheckCircle className="w-4 h-4" />
+              {receiptFile.name} ({(receiptFile.size / 1024).toFixed(2)} KB)
+            </span>
             <button
               type="button"
               onClick={handleDeleteReceipt}
-              className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+              className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-1"
             >
-              🗑️ {t('common.delete')}
+              <Trash2 className="w-4 h-4" />
+              {t('common.delete')}
             </button>
           </div>
         </div>
