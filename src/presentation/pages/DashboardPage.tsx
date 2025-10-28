@@ -1,7 +1,8 @@
 import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dashboard } from '../components/features/Dashboard';
-import { ExpenseSummary } from '../../domain/types/Expense.types';
+import { DashboardFilters } from '../components/features/DashboardFilters';
+import { ExpenseFilters, ExpenseSummary } from '../../domain/types/Expense.types';
 import { useExpenses } from '../../application/hooks/useExpenses';
 
 export const DashboardPage: FC = () => {
@@ -20,21 +21,34 @@ export const DashboardPage: FC = () => {
     },
     count: 0,
   });
+  const [currentFilters, setCurrentFilters] = useState<ExpenseFilters | undefined>(undefined);
+  const [isFiltered, setIsFiltered] = useState(false);
+
+  const loadSummary = async (filters?: ExpenseFilters) => {
+    try {
+      const data = await getSummary(filters);
+      setSummary(data);
+    } catch (error) {
+      console.error('Failed to load summary:', error);
+    }
+  };
 
   useEffect(() => {
-    const loadSummary = async () => {
-      try {
-        const data = await getSummary();
-        setSummary(data);
-      } catch (error) {
-        console.error('Failed to load summary:', error);
-      }
-    };
-
     if (!loading) {
-      loadSummary();
+      loadSummary(currentFilters);
     }
-  }, [getSummary, loading]);
+  }, [getSummary, loading, currentFilters]);
+
+  const handleApplyFilters = (filters: ExpenseFilters) => {
+    const hasFilters = !!(filters.startDate || filters.endDate || filters.category);
+    setIsFiltered(hasFilters);
+    setCurrentFilters(hasFilters ? filters : undefined);
+  };
+
+  const handleClearFilters = () => {
+    setIsFiltered(false);
+    setCurrentFilters(undefined);
+  };
 
   if (loading) {
     return (
@@ -55,6 +69,15 @@ export const DashboardPage: FC = () => {
           {t('dashboard.subtitle')}
         </p>
       </div>
+
+      <div className="mb-6">
+        <DashboardFilters
+          onApplyFilters={handleApplyFilters}
+          onClearFilters={handleClearFilters}
+          isFiltered={isFiltered}
+        />
+      </div>
+
       <Dashboard summary={summary} />
     </div>
   );
