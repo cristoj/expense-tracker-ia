@@ -9,7 +9,10 @@
       "Bash(npm run build:*)",
       "Bash(test:*)",
       "Bash(npm run dev:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run)",
+      "Bash(npm run lint)"
     ],
     "deny": [],
     "ask": []
