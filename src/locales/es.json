@@ -38,7 +38,16 @@
     "spendingByCategory": "Gastos por Categoría",
     "categoryBreakdown": "Desglose por Categoría",
     "topCategories": "Principales Categorías de Gasto",
-    "noExpenses": "Aún no hay gastos registrados"
+    "noExpenses": "Aún no hay gastos registrados",
+    "filters": "Filtros",
+    "dateRange": "Rango de Fechas",
+    "category": "Categoría",
+    "allCategories": "Todas las Categorías",
+    "from": "Desde",
+    "to": "Hasta",
+    "applyFilters": "Aplicar Filtros",
+    "clearFilters": "Limpiar Filtros",
+    "filterResults": "Mostrando resultados filtrados"
   },
   "expenses": {
     "title": "Todos los Gastos",

@@ -38,7 +38,16 @@
     "spendingByCategory": "Spending by Category",
     "categoryBreakdown": "Category Breakdown",
     "topCategories": "Top Spending Categories",
-    "noExpenses": "No expenses recorded yet"
+    "noExpenses": "No expenses recorded yet",
+    "filters": "Filters",
+    "dateRange": "Date Range",
+    "category": "Category",
+    "allCategories": "All Categories",
+    "from": "From",
+    "to": "To",
+    "applyFilters": "Apply Filters",
+    "clearFilters": "Clear Filters",
+    "filterResults": "Showing filtered results"
   },
   "expenses": {
     "title": "All Expenses",
